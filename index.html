@@ -37,7 +37,7 @@ background:var(--ink);color:var(--bg)}
 .cover{background:var(--pink) url(img/tex.jpg) center/cover;background-blend-mode:multiply;color:#fff;overflow:hidden;position:relative}
 .cover .in{padding-top:22px;padding-bottom:0;position:relative}
 .by{text-align:center;font-weight:700;font-size:15px}
-.ver{position:absolute;right:14px;top:50px;text-align:center;font-weight:800;font-size:25px;line-height:1.1;transform:rotate(-14deg);z-index:2}
+.ver{position:absolute;right:14px;top:50px;text-align:center;font-weight:800;font-size:25px;line-height:1.1;transform:rotate(13deg);z-index:2}
 .ver span{display:block;background:#fff;color:#c9479a;border-radius:999px;padding:7px 20px;margin-top:4px}
 .cbar{width:clamp(110px,26vw,170px);display:block;margin:18px 0 -9.5% 4px;position:relative;z-index:3}
 .ctitle{font-size:clamp(104px,31vw,232px);line-height:.8;padding-top:6px}
@@ -112,7 +112,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:40px 22px 46px
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){.view.show{animation:none}.tile{transition:none}}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{grid-template-columns:1fr 1fr}.trio>div:last-child{grid-column:1/-1}}
-@media(max-width:420px){.side{width:38%}.ver{font-size:21px;top:44px}}
+@media(max-width:420px){.side{width:38%}.ver{font-size:20px;top:46px;right:8px}}
 </style>
 </head>
 <body>
