@@ -113,6 +113,15 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:40px 22px 46px
 @media(prefers-reduced-motion:reduce){.view.show{animation:none}.tile{transition:none}}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{grid-template-columns:1fr 1fr}.trio>div:last-child{grid-column:1/-1}}
 @media(max-width:420px){.side{width:38%}.ver{font-size:20px;top:46px;right:8px}}
+.me{display:flex;gap:16px;align-items:center;margin:6px 0 18px}
+.me .ph{flex:0 0 140px;height:140px;border-radius:50%;overflow:hidden}
+.me .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.me .nm{font-family:"Alumni Sans",Oswald,"Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;font-size:40px;line-height:.85;color:#c9479a;margin-bottom:8px}
+.reg{display:flex;flex-direction:column;gap:6px}
+.reg span{display:inline-block;align-self:flex-start;background:light-dark(#fde9f5,#3a2833);color:var(--ink);font-weight:700;font-size:14px;line-height:1.3;border-radius:12px;padding:5px 10px}
+.offer{background:light-dark(#fff6fb,#33262d);border:2px dashed var(--pink);border-radius:20px;padding:16px 16px 4px;color:var(--ink);font-weight:600;margin:16px 0 18px}
+.offer ol{margin:6px 0 12px;padding-left:22px}.offer li{margin:4px 0}
+.free{display:inline-block;background:#c9479a;color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;transform:rotate(-2deg);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -927,12 +936,7 @@ function renderResult(){
  <div class="grid"><a class="tile" href="#${h2.id}" style="${vars(h2)}"><div><div class="disp">${h2.n}</div><span class="t">${h2.t}</span></div><img src="${im(LOOK[h2.id].img)}" alt=""></a></div>
  <div class="mix">${top.map(x=>{const k=LOOK[x.id];return `<div class="mrow"><span>${byId[x.id].n}</span><i style="--w:${Math.max(4,Math.round(x.p*100))}%;--c:${k.bar||k.pi}"></i><em>${Math.round(x.p*100)}%</em></div>`}).join('')}</div>
  <p class="soft" style="font-size:14px;margin-top:10px">Насколько ты похож(а) на трёх ближайших героев.</p></div>
- <div class="fin"><div class="in"><div class="fbox"><h2 class="disp">Анализируй!</h2>
- <p>Супер! Ты прошёл(ла) тест, а теперь анализируй результат!</p>
- <p>Тест может ошибаться! Поэтому обязательно перечитай каждого Смешарика и найди своего. Я буду рада, если ты напишешь мне, как тебе результаты и помогли ли они разобраться в себе и своём блоге лучше.</p>
- <p>А вообще, приходи на консультацию по блогу, там уж точно будет ясно, как тебе жить с этой информацией дальше. Я уже 6 лет помогаю людям найти себя и свой уникальный стиль в блоге, можешь не сомневаться, я помогу и тебе.</p>
- <p>Пиши: <b>@lisalaa</b>. До встречи!</p>
- <div class="row"><a class="btn" href="https://t.me/lisalaa">Написать Лизе в Telegram</a></div></div></div></div>
+ <div class="fin"><div class="in"><div class="fbox"> <h2 class="disp">Анализируй!</h2> <p>Супер, ты прошёл(ла) тест! Теперь перечитай своего Смешарика и двух соседних: тест может ошибаться, а себя ты знаешь лучше.</p> <div class="me"><div class="ph"><img src="img/liza.jpg" alt="Лиза Ладанова"></div> <div><div class="nm">Лиза<br>Ладанова</div> <div class="reg"><span>продюсер и контент-мейкер</span><span>6 лет делаю контент для блогеров-миллионников</span></div></div></div></div>
  <div class="in"><div class="row"><a class="btn" href="#heroes">Вся книга героев</a><button class="btn alt" type="button" id="again">Пройти заново</button></div></div>`;
  $('#again').onclick=()=>{st={a:[]};save();location.hash='test'}}
 
