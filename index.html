@@ -1759,7 +1759,7 @@ function renderTest(){
 }
 $('#t-card').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
  const i=Math.min(st.a.length,NQ-1);st.a[i]=+b.dataset.j;st.a.length=i+1;save();
- b.classList.add('on');setTimeout(()=>{done()?location.hash='result':renderTest()},180)});
+ b.classList.add('on');setTimeout(()=>{done()?(window.hit&&hit('tests'),location.hash='result'):renderTest()},180)});
 $('#t-back').addEventListener('click',()=>{st.a.pop();save();renderTest()});
 
 function poster(h){
@@ -1803,10 +1803,10 @@ function go(){
  else{show('home');const s=$('#saved');if(done()){s.hidden=false;s.innerHTML=`<p style="margin:0">Ты уже проходил(а) тест: твой Смешарик — <b>${byId[score()[0].id].n}</b>. <a class="lk" href="#result">Открыть результат</a></p>`}else s.hidden=true}
  window.scrollTo(0,0)}
 
- $('#copy-guide').onclick=async()=>{const t=$('#guide-src').value;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=$('#guide-src');a.hidden=false;a.select();try{ok=document.execCommand('copy')}catch(e){}a.hidden=true}const o=$('#copy-ok');o.hidden=false;o.textContent=ok?'Скопировано':'Не вышло, выделите текст гайда ниже и скопируйте вручную'};
+ $('#copy-guide').onclick=async()=>{window.hit&&hit('copies');const t=$('#guide-src').value;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=$('#guide-src');a.hidden=false;a.select();try{ok=document.execCommand('copy')}catch(e){}a.hidden=true}const o=$('#copy-ok');o.hidden=false;o.textContent=ok?'Скопировано':'Не вышло, выделите текст гайда ниже и скопируйте вручную'};
 addEventListener('hashchange',go);go();
 }
 </script>
-<script>if(location.hostname.endsWith("github.io"))fetch("https://abacus.jasoncameron.dev/hit/lizaladanova-smeshariki/visits").catch(()=>{});</script>
+<script>function hit(k){if(location.hostname.endsWith("github.io"))fetch("https://abacus.jasoncameron.dev/hit/lizaladanova-smeshariki/"+k).catch(()=>{})}hit("visits");</script>
 </body>
 </html>
